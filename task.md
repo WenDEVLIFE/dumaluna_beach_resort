@@ -146,15 +146,26 @@ Exit criteria: the visual system is reusable, accessible, and free of banned fon
 
 ### Phase 3 — Shared application shell
 
-- [ ] Build the server-first root layout and metadata.
-- [ ] Create the persistent fictional demo notice.
-- [ ] Build responsive header/navigation with desktop and keyboard-accessible mobile menu behavior.
-- [ ] Build the shared footer with the fictional-project disclaimer.
-- [ ] Add active/current navigation treatment without relying on color alone.
-- [ ] Add a reusable button/link system with keyboard, pointer, focus, active, disabled, and loading states.
-- [ ] Add shared page-container, section, editorial-heading, and image wrappers.
+- [x] Build the server-first root layout and metadata.
+- [x] Create the persistent fictional demo notice.
+- [x] Build responsive header/navigation with desktop and keyboard-accessible mobile menu behavior.
+- [x] Build the shared footer with the fictional-project disclaimer.
+- [x] Add active/current navigation treatment without relying on color alone.
+- [x] Add a reusable button/link system with keyboard, pointer, focus, active, disabled, and loading states.
+- [x] Add shared page-container, section, editorial-heading, and image wrappers.
 
 Exit criteria: every future route can use the same accessible shell, navigation, disclosure, typography, and layout primitives.
+
+Phase 3 execution log — 2026-11-30:
+
+- Replaced the starter root layout with a server-first shared shell using App Router metadata, `next/link`, and `next/image`.
+- Added the persistent `Fictional resort · Portfolio demo` notice, skip link, Dumaluna wordmark treatment, primary `Plan your stay` action, responsive navigation, and footer disclaimer.
+- Used a native `<details>`/`<summary>` mobile menu so the first shell remains keyboard-accessible without adding a client component or dependency.
+- Added shared CSS primitives for page width, brand colors, focus-visible treatment, buttons, navigation, footer, responsive breakpoints, and reduced motion.
+- Replaced the default starter homepage with a minimal shell-preview landing state so the shared layout can be inspected without starter Next/Vercel content.
+- Validation: `npm run lint` passed. `npx next build --webpack` passed, including TypeScript and static prerendering of `/`, `/_not-found`, and `/icon.svg`.
+- `npm run build` with the configured Turbopack path remains blocked by an environment-level Turbopack process-binding panic (`Operation not permitted`), not a compilation or TypeScript error.
+- No new dependencies, environment variables, or configuration changes were added.
 
 ### Phase 4 — Typed content and utility layer
 
