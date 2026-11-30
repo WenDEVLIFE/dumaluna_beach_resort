@@ -317,6 +317,26 @@ Phase 9 execution log — 2026-11-30:
 - Production smoke checks against `next start` on port 3003 returned HTTP 200 for all public routes and `/icon.svg`. Rendered metadata confirmed unique page titles/descriptions, `noindex, nofollow`, Open Graph tags, local icon delivery, eager above-the-fold image loading in source, and the persistent fictional-project disclosure.
 - No new dependencies or environment variables were added. Phase 8’s browser-surface limitation remains explicit: exact pixel-level viewport resizing and visual interaction inspection should be repeated when a working browser automation surface is available.
 
+### Phase 10 — Editorial motion enhancement
+
+- [x] Add a restrained CSS motion system using shared easing and duration tokens.
+- [x] Animate the hero image and content entrance without blocking content access.
+- [x] Add subtle hover/focus movement to image-led cards and gallery strips.
+- [x] Animate mobile navigation, gallery dialog entry, FAQ expansion, and form/status state changes.
+- [x] Preserve visible focus, keyboard operation, and reduced-motion behavior.
+- [x] Re-run lint, TypeScript, production build, and anti-slop static audits.
+
+Exit criteria: motion reinforces hierarchy and interaction feedback without gradients, perpetual motion, new dependencies, or reduced-motion regressions.
+
+Phase 10 execution log — 2026-11-30:
+
+- Added CSS-only motion tokens and keyframes in `src/app/globals.css`: hero image settle, staggered hero content rise, mobile menu entry, gallery dialog fade, FAQ copy reveal, and state/review entrance.
+- Added subtle transform feedback for stay/discovery/value/event/gallery surfaces while keeping the existing rectangular geometry and Solar Icons system intact.
+- Added explicit reduced-motion overrides that remove nonessential animations and transforms while keeping content visible and state changes understandable.
+- Static audit returned no banned fonts, gradients, blanket `transition: all`, or new animation dependency.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` still fails in this environment with Turbopack `binding to a port — Operation not permitted`; the webpack build is successful.
+- No new dependencies, environment variables, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
+
 ## Current phase
 
-Phase 0 through Phase 9 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 10 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.

@@ -28,6 +28,7 @@
   --motion-normal: 240ms;
   --motion-reveal: 400ms;
   --ease-ui: cubic-bezier(0.2, 0.65, 0.3, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -290,6 +291,7 @@ a {
   width: 1.15rem;
   height: 2px;
   background: var(--color-brand);
+  transition: transform var(--motion-fast) var(--ease-ui), opacity var(--motion-fast) var(--ease-ui);
 }
 
 .mobile-nav[open] summary span:nth-child(1) {
@@ -315,6 +317,10 @@ a {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   box-shadow: var(--shadow-overlay);
+}
+
+.mobile-nav[open] nav {
+  animation: menu-in var(--motion-normal) var(--ease-enter) both;
 }
 
 .mobile-nav nav a:not(.button) {
@@ -421,6 +427,10 @@ a {
   object-position: center;
 }
 
+.home-hero__image {
+  animation: hero-image-in 900ms var(--ease-enter) both;
+}
+
 .home-hero__scrim {
   background: rgb(16 61 56 / 0.48);
 }
@@ -515,6 +525,22 @@ a {
   font-size: 0.7rem;
 }
 
+.home-hero__content > * {
+  animation: rise-in var(--motion-reveal) var(--ease-enter) both;
+}
+
+.home-hero__content > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.home-hero__content > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.home-hero__content > :nth-child(4) {
+  animation-delay: 210ms;
+}
+
 .home-intro__grid,
 .home-experiences__grid,
 .home-rates__grid {
@@ -579,6 +605,25 @@ a {
 .stay-card__image:hover img,
 .stay-card__image:focus-visible img {
   transform: scale(1.025);
+}
+
+.stay-card,
+.discovery-card,
+.value-card,
+.event-card,
+.gallery-strip__item {
+  transition: transform var(--motion-normal) var(--ease-ui), box-shadow var(--motion-normal) var(--ease-ui);
+}
+
+.stay-card:hover,
+.stay-card:focus-within,
+.discovery-card:hover,
+.discovery-card:focus-within,
+.value-card:hover,
+.event-card:hover,
+.gallery-strip__item:hover,
+.gallery-strip__item:focus-within {
+  transform: translateY(-3px);
 }
 
 .stay-card__body {
@@ -1025,6 +1070,10 @@ a {
   padding: 1rem;
 }
 
+.gallery-dialog {
+  animation: dialog-in var(--motion-normal) var(--ease-enter) both;
+}
+
 .gallery-dialog__backdrop {
   position: absolute;
   inset: 0;
@@ -1397,6 +1446,10 @@ a {
   color: var(--color-muted);
 }
 
+.faq-list details[open] p {
+  animation: reveal-copy var(--motion-normal) var(--ease-enter) both;
+}
+
 .home-cta .editorial-heading {
   max-width: 14ch;
 }
@@ -1505,6 +1558,14 @@ a {
   border-left: 3px solid currentcolor;
 }
 
+.state-success,
+.state-warning,
+.state-error,
+.state-empty,
+.reservation-review {
+  animation: rise-in var(--motion-normal) var(--ease-enter) both;
+}
+
 .state-success {
   color: var(--color-success);
   background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
@@ -1528,6 +1589,59 @@ a {
 @keyframes button-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-copy {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0.72;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -1614,5 +1728,30 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .home-hero__image,
+  .home-hero__content > *,
+  .gallery-dialog,
+  .faq-list details[open] p,
+  .state-success,
+  .state-warning,
+  .state-error,
+  .state-empty,
+  .reservation-review {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .stay-card:hover,
+  .stay-card:focus-within,
+  .discovery-card:hover,
+  .discovery-card:focus-within,
+  .value-card:hover,
+  .event-card:hover,
+  .gallery-strip__item:hover,
+  .gallery-strip__item:focus-within {
+    transform: none;
   }
 }
