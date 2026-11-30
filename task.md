@@ -1,0 +1,236 @@
+# Dumaluna Beach Resort — Working Task Context
+
+Updated: 2026-11-30
+
+## Current request
+
+Load the repository's project instructions, front-end skills, supporting references, and design/product documentation. Keep this file as the working context for future implementation tasks.
+
+## Repository state
+
+- Project: fictional, frontend-only premium tropical beach resort portfolio concept.
+- Framework: Next.js `16.4.6`, App Router, TypeScript strict mode, React `19.3.0`.
+- Styling: Tailwind CSS `4.3.3` plus CSS custom properties.
+- Current source footprint: starter app under `src/app/` with `layout.tsx`, `page.tsx`, `globals.css`, and favicon.
+- Public assets are still starter SVGs under `public/`.
+- Only the `/` route currently exists; there are no components, data models, utilities, route groups, or tests yet.
+- `next.config.ts` currently enables `cacheComponents`, `partialPrefetching`, React Compiler, experimental `agentFeedback`, and Tailwind Turbopack CSS handling. Verify these Next 16-era options against local docs before changing them.
+- The starter layout uses `next/font/google` and Geist; starter styling uses stock Next/Tailwind content, zinc colors, rounded pills, and dark-mode defaults. This must be replaced before resort implementation because it conflicts with the project visual rules.
+- No `node_modules/` directory is present; local Next.js guides under `node_modules/next/dist/docs/` could not be read.
+- Existing unrelated worktree changes: `.atl/.skill-registry.cache.json` and `.atl/skill-registry.md` are modified; preserve them.
+
+## Source-of-truth documents
+
+- `AGENTS.md` — required workflow, framework guidance, visual constraints, accessibility, and verification requirements.
+- `docs/PROJECT.MD` — product scope, routes, fictional content boundaries, mock data, architecture, quality bar, and definition of done.
+- `docs/THEME.MD` — art direction, color tokens, layout rhythm, components, imagery, icons, motion, and responsive acceptance criteria.
+- `docs/TYPOGRAPHY.MD` — Instrument Serif / Instrument Sans roles, fluid type scale, readability, and font-loading guidance.
+
+## Required skills loaded
+
+### `.agents/skills/nextjs-stack/SKILL.md`
+
+- Use Next.js 16 App Router and server-first architecture.
+- Prefer Server Components; add client components only for interaction.
+- Do not substitute Pages Router, NextAuth.js, React Hook Form, or client state for server data.
+- Relevant stack references were loaded: best practices, getting started, integration points, quick reference, SOLID architecture, and stack decisions.
+- The skill requests a three-agent pre-implementation review and a validation pass after implementation.
+- The required pre-implementation review was completed in parallel: codebase exploration, framework/docs review, and compatibility review. No subagent edited files.
+
+### `.agents/skills/ui-design-principles/SKILL.md`
+
+- Establish product/user/goal/constraint context before design.
+- Use distinctive, implementation-ready visual direction.
+- Define complete interactive/data states: default, hover, focus, active, disabled, loading, error, empty, and success as applicable.
+- Accessibility is required: contrast, visible focus, keyboard access, semantic controls, and status cues beyond color.
+- Supporting references loaded: visual exploration and states/tokens/accessibility.
+
+### `.agents/skills/anti-ai-slop/SKILL.md`
+
+- Inspect before editing and touch only requested scope.
+- Prefer authored visual systems over generic component-library defaults.
+- No gradients by default, glow blobs, glassmorphism, excessive pills, generic rounded-card grids, banned fonts, blanket tracking, decorative monospace, or emoji icons.
+- Use no more than two font families; this project specifies Instrument Serif and Instrument Sans.
+- Prefer CSS/platform primitives, one coherent icon family, explicit motion tokens, and reduced-motion support.
+- Before handoff: re-read the diff, run lint/typecheck/tests/build, inspect narrow/medium/wide layouts and interaction states, and report exact evidence and gaps.
+
+## Product and brand constraints
+
+- Tagline: “Where the ocean meets tranquility.”
+- Persistent demo notice: `Fictional resort · Portfolio demo`.
+- The resort, offerings, prices, images, reservations, and contact interactions are illustrative and must never imply a real operating business.
+- Broad fictional setting: coastal Davao, Philippines; do not invent a real address, phone, email, map listing, availability, booking, payment, or transaction.
+- Use the established palette: forest teal, ocean accents, sand gold, warm ivory, white surface, ink, muted text, and semantic status colors.
+- Use rectangular/modest geometry, generous whitespace, editorial hospitality composition, image-led sections, and flat surfaces.
+- Use semantic HTML, `next/image`, meaningful alt text, responsive layouts, visible focus, labeled controls, pointer cursors for enabled controls, and reduced-motion behavior.
+
+## Planned route scope
+
+`/`, `/about`, `/accommodations`, `/accommodations/[slug]`, `/amenities`, `/rates`, `/gallery`, `/events`, `/reservations`, and `/contact`.
+
+Global navigation: Home, About, Stay, Experiences, Rates, Gallery, Contact; primary action: Plan Your Stay. Include mobile navigation, consistent footer, skip link, and demo disclosure.
+
+## Data and behavior rules
+
+- Keep typed fictional mock data under `src/data/`; separate content, currency formatting, and validation.
+- Entrance sample prices: Adult PHP 50, Child PHP 25; integer counts from 0–99; total from shared data; format with `Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })`.
+- Reservation demo validates dates, capacity, and guest counts; shows a simulated confirmation only; never checks inventory or persists personal data.
+- No backend, database, auth, payment gateway, transactional email, or real booking integration in this scope.
+
+## Verification checklist
+
+- Read the relevant installed Next.js guide before changing framework behavior. This is pending until dependencies are installed.
+- Inspect routes, components, assets, tokens, and content before implementation.
+- Run the project’s actual lint, typecheck, tests, and production build before handoff; do not claim unrun checks.
+- Validate at 320, 375, 768, 1024, and 1440 CSS pixels; check overflow, keyboard navigation, hover, focus-visible, active, loading, empty, error, success, and reduced-motion states where relevant.
+- Re-read the final diff and report changed scope, exact command outcomes, unverified states/viewports, and deferred follow-ups.
+
+## Phased project task plan
+
+Status legend: `[ ]` not started · `[~]` in progress · `[x]` complete · `[!]` blocked
+
+### Phase 0 — Environment and documentation readiness
+
+- [x] Install dependencies from `package-lock.json`.
+- [x] Confirm the Node.js version meets the installed Next.js requirement.
+- [x] Read the relevant Next.js 16 guides from `node_modules/next/dist/docs/` before changing routing, caching, prefetching, compiler, or configuration behavior.
+- [x] Run the existing lint/build once to establish a baseline.
+- [x] Record any baseline failures without altering unrelated `.atl` changes.
+- [x] Create a local website icon at `src/app/icon.svg` using the Dumaluna coastal visual language.
+
+Exit criteria: dependencies are available, the local Next.js docs have been read, and baseline results are recorded.
+
+Phase 0 execution log — 2026-11-30:
+
+- Runtime: Node `v24.18.1`, npm `11.16.0`; compatible with the project’s Next.js 16.4.6 requirement.
+- Dependency install: `npm install` completed successfully after the sandboxed attempt hit registry DNS restrictions and the approved network retry succeeded. Result: 361 packages audited, 0 vulnerabilities. npm reported a deprecation warning for `eslint@9.39.5`.
+- Local Next.js docs reviewed: `node_modules/next/dist/docs/index.md`, `01-app/index.md`, `03-architecture/nextjs-compiler.md`, and `03-architecture/accessibility.md`.
+- Baseline lint: `npm run lint` passed with exit code 0.
+- Baseline build: `npm run build` failed because the starter layout fetches `Geist` and `Geist Mono` from Google Fonts, and the environment could not reach `fonts.googleapis.com`. This is an expected starter-state blocker and will be addressed in Phase 2 by moving to the documented local font strategy.
+- Website icon: added `src/app/icon.svg`, a local flat forest-teal tile with sand sun and ivory/ocean wave marks. Next.js will use the App Router icon convention for the site icon.
+
+### Phase 1 — Product, route, and codebase discovery
+
+- [x] Read `AGENTS.md`, `docs/PROJECT.MD`, `docs/THEME.MD`, and `docs/TYPOGRAPHY.MD`.
+- [x] Inspect the starter route, layout, global CSS, config, assets, and scripts.
+- [x] Confirm the route map and navigation hierarchy.
+- [x] Define the fictional-content boundary for every page and interaction.
+- [x] Inventory required imagery and decide which assets are original, generated, licensed, or illustrative.
+- [x] Keep a short art direction note: premium tropical minimalism, quiet coastal editorial, warm ivory surfaces, forest teal structure, natural imagery, restrained motion.
+
+Exit criteria: no implementation begins with unknown routes, content boundaries, asset needs, or design direction.
+
+Phase 1 execution log — 2026-11-30:
+
+- Repository remains a minimal Next.js App Router starter. Only `/` exists; there are no resort routes, components, data models, utilities, or tests.
+- `src/app/layout.tsx` still uses `next/font/google` with Geist and starter metadata (`Create Next App`).
+- `src/app/page.tsx` is the default Next/Vercel starter screen and references only starter SVG assets.
+- `src/app/globals.css` still uses starter background/foreground tokens, Geist Tailwind variables, system Arial body text, and a dark-mode media override.
+- `next.config.ts` enables `agentFeedback`, `cacheComponents`, `partialPrefetching`, React Compiler, and Tailwind Turbopack CSS handling. These remain unchanged pending local Next.js documentation review.
+- `public/` contains only `file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`, and the favicon; no resort imagery exists yet.
+- Planned navigation is: Home, About, Stay, Experiences, Rates, Gallery, Contact, with `Plan Your Stay` as the primary action. Events belongs under Experiences or the footer.
+- Fictional-content boundary confirmed: all resort details, rates, images, facilities, availability, reservations, location context, and contact responses are illustrative. No real business claims, addresses, inventory, payments, or external submissions.
+- Asset plan confirmed: use original, generated, or clearly licensed local imagery; record attribution and identify illustrative assets. Do not reuse real resort branding or social-media photography.
+- Art direction confirmed: premium tropical minimalism with quiet coastal editorial composition, warm ivory surfaces, forest teal structure, restrained ocean/sand accents, generous whitespace, natural imagery, mostly rectangular geometry, and CSS-first restrained motion.
+
+### Phase 2 — Visual system and accessibility foundations
+
+- [ ] Replace starter Geist/default styling with Instrument Serif and Instrument Sans according to `docs/TYPOGRAPHY.MD`.
+- [ ] Establish shared CSS/Tailwind v4 tokens for palette, spacing, typography, borders, radii, shadows, easing, and motion.
+- [ ] Implement the global focus-visible treatment, skip link, reduced-motion rules, selection styling, and base semantic typography.
+- [ ] Verify text and control contrast against the canonical theme colors.
+- [ ] Select one icon family, preferably Lucide, and define icon sizing/weight rules.
+- [ ] Document component states before building interactive components: default, hover, focus-visible, active, disabled, loading, empty, error, and success as applicable.
+
+Exit criteria: the visual system is reusable, accessible, and free of banned fonts, gradients, generic pills, glow effects, and stock palette defaults.
+
+### Phase 3 — Shared application shell
+
+- [ ] Build the server-first root layout and metadata.
+- [ ] Create the persistent fictional demo notice.
+- [ ] Build responsive header/navigation with desktop and keyboard-accessible mobile menu behavior.
+- [ ] Build the shared footer with the fictional-project disclaimer.
+- [ ] Add active/current navigation treatment without relying on color alone.
+- [ ] Add a reusable button/link system with keyboard, pointer, focus, active, disabled, and loading states.
+- [ ] Add shared page-container, section, editorial-heading, and image wrappers.
+
+Exit criteria: every future route can use the same accessible shell, navigation, disclosure, typography, and layout primitives.
+
+### Phase 4 — Typed content and utility layer
+
+- [ ] Create typed mock data under `src/data/` for accommodations, amenities, rates, gallery images, events, FAQs, and reservation options.
+- [ ] Keep fictional PHP prices as integer source values.
+- [ ] Add currency formatting helpers using `Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })`.
+- [ ] Add date and guest-count validation helpers for the reservation demo.
+- [ ] Add accommodation slug lookup and invalid-slug handling.
+- [ ] Add image metadata, meaningful alt text, dimensions, and attribution/illustrative notes.
+- [ ] Keep content, formatting, validation, and presentation separate.
+
+Exit criteria: routes render from one typed source of truth with no duplicated pricing constants or sensitive/real guest data.
+
+### Phase 5 — Homepage and primary conversion path
+
+- [ ] Build the image-led hero with a flat readability scrim only where needed.
+- [ ] Add introduction/story section with an asymmetric editorial composition.
+- [ ] Add featured accommodation section with illustrative rates and capacity.
+- [ ] Add amenities/experiences highlights without repetitive boxed icon tiles.
+- [ ] Add sample entrance-rates preview and link to the calculator.
+- [ ] Add editorial gallery preview and link to the gallery.
+- [ ] Add final inquiry CTA and ensure the demo context remains clear.
+- [ ] Verify the homepage has one H1, logical heading order, descriptive alt text, and no misleading claims.
+
+Exit criteria: the homepage communicates the fictional resort concept, supports discovery, and leads naturally to stay planning.
+
+### Phase 6 — Informational and discovery routes
+
+- [ ] Build `/about` with fictional story, values, and coastal experience.
+- [ ] Build `/accommodations` with image-led room/villa/cottage listings.
+- [ ] Build `/accommodations/[slug]` with details, gallery, sample pricing, capacity, and inquiry CTA.
+- [ ] Build `/amenities` with facilities, beach activities, and guest experiences.
+- [ ] Build `/events` with fictional private-event and retreat packages.
+- [ ] Build `/gallery` with categories, stable image dimensions, accessible keyboard controls, and lightbox semantics.
+- [ ] Handle missing slugs and empty gallery/filter states accessibly.
+
+Exit criteria: all discovery routes are navigable, consistent with the visual system, and clearly illustrative.
+
+### Phase 7 — Rates, reservations, and contact interactions
+
+- [ ] Build `/rates` with sample entrance rates and the shared calculator.
+- [ ] Start the calculator at one adult and zero children; cap each count at 99; allow zero totals; disable inquiry until at least one guest exists.
+- [ ] Build `/reservations` as a local demo only: dates, accommodation, adults, and children.
+- [ ] Validate check-in today or later, check-out after check-in, accommodation capacity, and guest counts.
+- [ ] Add review state with illustrative room subtotal based on nights and sample rate.
+- [ ] Show a simulated `DEMO-XXXX` confirmation without network submission, payment, inventory claims, or persistence.
+- [ ] Build `/contact` with fictional location context, FAQs, and a local simulated acknowledgment.
+- [ ] Ensure form labels, descriptions, errors, success, disabled, loading, and empty states are visible and multi-cue.
+
+Exit criteria: all interactive demos work locally, are keyboard accessible, and cannot be mistaken for real transactions.
+
+### Phase 8 — Responsive, motion, and accessibility QA
+
+- [ ] Inspect at 320, 375, 768, 1024, and 1440 CSS pixels.
+- [ ] Check narrow, medium, and wide layouts for overflow, clipped text, unusable controls, and poor reading measure.
+- [ ] Exercise hover, focus-visible, active, keyboard, disabled, loading, empty, error, and success states where applicable.
+- [ ] Verify reduced-motion behavior removes nonessential movement and does not hide content.
+- [ ] Test gallery/dialog focus management, Escape dismissal, focus restoration, and accessible close controls.
+- [ ] Verify heading order, landmarks, labels, alt text, contrast, target sizes, and color-independent status communication.
+- [ ] Inspect compiled styles for Geist, Inter, Space Grotesk, Poppins, gradients, excessive radii, blanket tracking, default palette leakage, and mixed icon families.
+
+Exit criteria: responsive and interaction behavior is inspected at the required sizes and known gaps are recorded.
+
+### Phase 9 — Production verification and handoff
+
+- [ ] Re-read the final diff and remove debug artifacts, temporary probes, and unrelated changes.
+- [ ] Run `npm run lint` and record the actual result.
+- [ ] Run the repository’s TypeScript check and record the actual result.
+- [ ] Run relevant tests and record the actual result; add focused tests for calculator and reservation validation if the project has no test setup.
+- [ ] Run `npm run build` and record the actual result.
+- [ ] Review metadata, `noindex` behavior, favicon, image loading, and fictional disclosure.
+- [ ] Document every added dependency, environment variable, and config change with its reason.
+- [ ] Handoff in four parts: What changed, Evidence, Gaps, and Follow-ups.
+
+Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remaining gap is explicit and actionable.
+
+## Current phase
+
+Phase 0 is complete with one recorded baseline build gap caused by remote Geist font fetching. Phase 1 is complete. Phase 2 can begin by replacing the starter font setup with local Instrument Serif and Instrument Sans assets and then re-running the build.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Dumaluna Beach Resort icon</title>
+  <desc id="desc">A warm sun above two calm coastal waves.</desc>
+  <rect width="64" height="64" rx="12" fill="#103D38"/>
+  <circle cx="32" cy="25" r="10" fill="#DEC79B"/>
+  <path d="M13 36c6.7-6 13.4-6 20.1 0 6.7 6 13.4 6 20.1 0" fill="none" stroke="#F8F3E7" stroke-linecap="round" stroke-width="4"/>
+  <path d="M13 46c6.7-6 13.4-6 20.1 0 6.7 6 13.4 6 20.1 0" fill="none" stroke="#007F86" stroke-linecap="round" stroke-width="4"/>
+</svg>
