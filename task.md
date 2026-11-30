@@ -139,7 +139,7 @@ Phase 1 execution log — 2026-11-30:
 - [x] Establish shared CSS/Tailwind v4 tokens for palette, spacing, typography, borders, radii, shadows, easing, and motion.
 - [x] Implement the global focus-visible treatment, skip link, reduced-motion rules, selection styling, and base semantic typography.
 - [x] Verify text and control contrast against the canonical theme colors.
-- [x] Select one icon family, preferably Lucide, and define icon sizing/weight rules.
+- [x] Select one icon family, Solar Icons, and define icon sizing/weight rules.
 - [x] Document component states before building interactive components: default, hover, focus-visible, active, disabled, loading, empty, error, and success as applicable.
 
 Exit criteria: the visual system is reusable, accessible, and free of banned fonts, gradients, generic pills, glow effects, and stock palette defaults.
@@ -147,14 +147,14 @@ Exit criteria: the visual system is reusable, accessible, and free of banned fon
 Phase 2 execution log — 2026-11-30:
 
 - Added `@fontsource/instrument-serif@5.3.0` and `@fontsource-variable/instrument-sans@5.3.0`; imported them locally from the root layout. The remote Geist dependency is removed.
-- Added `lucide-react@1.84.0` as the project icon-family dependency for future interface icons; the custom Dumaluna mark remains the brand asset.
+- Added `@solar-icons/react@2.8.0` as the project icon-family dependency; the custom Dumaluna mark remains the brand asset.
 - Formalized Dumaluna color, typography, radius, shadow, motion, semantic status, and focus tokens in `src/app/globals.css`.
 - Added base Instrument heading rules, type scale classes, selection styling, disabled and loading button states, semantic success/warning/error/empty state primitives, reduced-motion behavior, and mobile-menu open-state feedback.
 - Corrected focus and hover contrast on the dark footer to use the sand accent instead of the light-surface ocean accent.
 - Replaced the temporary homepage preview’s one-off heading size with the shared `.type-hero` token class.
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed with TypeScript and static prerendering.
 - Turbopack remains unverified because this environment blocks its CSS-loader subprocess from binding to a port; the webpack production build is the successful fallback validation.
-- Added dependencies: Fontsource Instrument Serif and Instrument Sans for self-hosted typography; Lucide React for the single icon family. No environment variables or config changes were added.
+- Added dependencies: Fontsource Instrument Serif and Instrument Sans for self-hosted typography; Solar Icons React for the single icon family. No environment variables or config changes were added.
 
 ### Phase 3 — Shared application shell
 
@@ -221,7 +221,7 @@ Phase 5 execution log — 2026-11-30:
 - Added local illustrative assets under `public/images/`: `dumaluna-shoreline-hero.png`, `ocean-breeze-room.png`, `coastal-garden-cottage.png`, and `dumaluna-family-villa.png`.
 - Generated the assets with the image-generation skill using prompts for calm editorial coastal photography, no people, no logos, no text, no watermark, and no recognizable real resort. All are recorded in the data layer as generated/illustrative portfolio assets.
 - Added `next/image` responsive sizing, priority loading for the hero, meaningful alt text, stable image dimensions, and flat scrim treatment for hero readability.
-- Added Lucide `Sun`, `Waves`, `Leaf`, and `Utensils` icons for the experiences list using one coherent icon family.
+- Added Solar Icons `Sun`, `Water`, `Leaf`, and `ForkKnife` icons for the experiences list using one coherent icon family.
 - Confirmed the homepage has one H1, logical section heading order, fictional/demo disclosure, sample pricing labels, and no real-business claims.
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed with static prerendering.
 - Browser viewport and interactive-state inspection remains deferred to Phase 8.

@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Leaf, Sun, Utensils, Waves } from "lucide-react";
+import { LeafIcon } from "@solar-icons/react/linear/leaf";
+import { ForkKnifeIcon } from "@solar-icons/react/linear/fork-knife";
+import { SunIcon } from "@solar-icons/react/linear/sun";
+import { WaterIcon } from "@solar-icons/react/linear/water";
 import { accommodations, amenities, entranceRates, galleryImages, heroImage } from "@/data/resort";
 import { formatPHP } from "@/lib/currency";
 
-const amenityIcons = { sun: Sun, waves: Waves, leaf: Leaf, utensils: Utensils } as const;
+const amenityIcons = { sun: SunIcon, waves: WaterIcon, leaf: LeafIcon, utensils: ForkKnifeIcon } as const;
 
 export default function Home() {
   return (
@@ -120,7 +123,7 @@ export default function Home() {
               const Icon = amenityIcons[amenity.iconName];
               return (
                 <article className="amenity-row" key={amenity.id}>
-                  <Icon aria-hidden="true" size={24} strokeWidth={1.8} />
+                  <Icon aria-hidden="true" color="currentColor" size={24} strokeWidth={1.5} />
                   <div>
                     <h3>{amenity.title}</h3>
                     <p>{amenity.description}</p>
