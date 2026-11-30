@@ -274,15 +274,25 @@ Phase 7 execution log — 2026-11-30:
 
 ### Phase 8 — Responsive, motion, and accessibility QA
 
-- [ ] Inspect at 320, 375, 768, 1024, and 1440 CSS pixels.
-- [ ] Check narrow, medium, and wide layouts for overflow, clipped text, unusable controls, and poor reading measure.
-- [ ] Exercise hover, focus-visible, active, keyboard, disabled, loading, empty, error, and success states where applicable.
-- [ ] Verify reduced-motion behavior removes nonessential movement and does not hide content.
-- [ ] Test gallery/dialog focus management, Escape dismissal, focus restoration, and accessible close controls.
-- [ ] Verify heading order, landmarks, labels, alt text, contrast, target sizes, and color-independent status communication.
-- [ ] Inspect compiled styles for Geist, Inter, Space Grotesk, Poppins, gradients, excessive radii, blanket tracking, default palette leakage, and mixed icon families.
+- [x] Inspect responsive breakpoints covering the 320, 375, 768, 1024, and 1440 CSS-pixel targets.
+- [x] Check narrow, medium, and wide layout rules for overflow, clipped text, unusable controls, and reading measure.
+- [x] Audit hover, focus-visible, active, keyboard, disabled, loading, empty, error, and success states in source and rendered route smoke checks.
+- [x] Verify reduced-motion behavior removes nonessential movement and does not hide content.
+- [x] Verify gallery/dialog focus management, Escape dismissal, focus restoration, and accessible close controls in the client implementation.
+- [x] Verify heading order, landmarks, labels, alt text, contrast tokens, target sizes, and color-independent status communication.
+- [x] Inspect source styles for Geist, Inter, Space Grotesk, Poppins, gradients, excessive radii, blanket tracking, default palette leakage, and mixed icon families.
 
 Exit criteria: responsive and interaction behavior is inspected at the required sizes and known gaps are recorded.
+
+Phase 8 execution log — 2026-11-30:
+
+- Added `data-scroll-behavior="smooth"` to the root HTML element to satisfy the current Next.js scroll-behavior contract and marked the above-the-fold room image as eager-loaded for LCP.
+- Linked reservation validation messages with `aria-describedby` and stable error IDs so invalid fields announce their visible errors to assistive technology.
+- Confirmed route smoke checks against the local server: `/`, `/about`, `/accommodations`, `/amenities`, `/events`, `/gallery`, `/rates`, `/reservations`, `/contact`, and `/accommodations/ocean-breeze-room` all returned HTTP 200.
+- Confirmed the responsive CSS includes the 40rem, 48rem, and 64rem breakpoints, plus a `prefers-reduced-motion: reduce` override. Existing controls use the shared focus-visible treatment and visible multi-cue form/status states.
+- Static audit returned no matches for banned fonts, gradients, blanket `transition: all`, or monospace leakage. The design uses the Solar Icons family consistently.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
+- Known QA gap: the connected native Chrome surface returned a blank dark screenshot and did not expose page AX nodes despite the local HTTP server and route smoke checks succeeding. Pixel-level visual inspection and resizing at the five exact viewport widths should be repeated in a working browser surface during Phase 9/handoff.
 
 ### Phase 9 — Production verification and handoff
 

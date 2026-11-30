@@ -59,6 +59,7 @@ export default function Home() {
               alt="Illustrative coastal room with woven textures and an open garden view"
               width={1448}
               height={1086}
+              loading="eager"
               sizes="(min-width: 768px) 50vw, 100vw"
             />
             <figcaption>Illustrative accommodation concept</figcaption>
