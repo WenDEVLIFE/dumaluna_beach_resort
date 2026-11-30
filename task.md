@@ -383,6 +383,19 @@ Phase 13 execution log — 2026-11-30:
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
 - No dependencies, environment variables, or configuration changes were added.
 
+### Phase 14 — Gallery LCP loading hint
+
+- [x] Identify the gallery route’s above-the-fold LCP image.
+- [x] Mark only the first gallery tile eager-loaded and prioritized.
+- [x] Keep remaining gallery images lazy-loaded.
+- [x] Re-run lint, TypeScript, and webpack production build.
+
+Phase 14 execution log — 2026-11-30:
+
+- Updated `GalleryLightbox` so the first gallery image uses `loading="eager"` and `priority`, while later tiles explicitly use `loading="lazy"`.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
+- No dependencies, environment variables, or configuration changes were added.
+
 ## Current phase
 
-Phase 0 through Phase 13 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 14 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.

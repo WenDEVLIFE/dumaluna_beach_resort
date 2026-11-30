@@ -37,7 +37,7 @@ export function GalleryLightbox({ images }: { images: GalleryImage[] }) {
             }}
             aria-label={`Open image: ${image.alt}`}
           >
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 33vw, 100vw" />
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} loading={index === 0 ? "eager" : "lazy"} priority={index === 0} sizes="(min-width: 1024px) 33vw, 100vw" />
           </button>
         ))}
       </div>
