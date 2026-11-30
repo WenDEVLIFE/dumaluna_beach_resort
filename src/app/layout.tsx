@@ -7,6 +7,7 @@ import "@fontsource-variable/instrument-sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3000"),
   title: {
     default: "Dumaluna Beach Resort · Portfolio demo",
     template: "%s · Dumaluna Beach Resort",
@@ -14,6 +15,13 @@ export const metadata: Metadata = {
   description:
     "Dumaluna Beach Resort is a fictional coastal hospitality website concept created for portfolio demonstration.",
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Dumaluna Beach Resort · Portfolio demo",
+    description:
+      "A fictional coastal hospitality website concept created for portfolio demonstration.",
+    type: "website",
+    images: [{ url: "/images/dumaluna-shoreline-hero.png", alt: "Illustrative Dumaluna shoreline" }],
+  },
 };
 
 const navigation = [

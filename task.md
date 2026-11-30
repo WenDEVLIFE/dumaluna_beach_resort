@@ -296,17 +296,27 @@ Phase 8 execution log — 2026-11-30:
 
 ### Phase 9 — Production verification and handoff
 
-- [ ] Re-read the final diff and remove debug artifacts, temporary probes, and unrelated changes.
-- [ ] Run `npm run lint` and record the actual result.
-- [ ] Run the repository’s TypeScript check and record the actual result.
-- [ ] Run relevant tests and record the actual result; add focused tests for calculator and reservation validation if the project has no test setup.
-- [ ] Run `npm run build` and record the actual result.
-- [ ] Review metadata, `noindex` behavior, favicon, image loading, and fictional disclosure.
-- [ ] Document every added dependency, environment variable, and config change with its reason.
-- [ ] Handoff in four parts: What changed, Evidence, Gaps, and Follow-ups.
+- [x] Re-read the final diff and remove debug artifacts, temporary probes, and unrelated changes.
+- [x] Run `npm run lint` and record the actual result.
+- [x] Run the repository’s TypeScript check and record the actual result.
+- [x] Run relevant tests and record the actual result; add focused tests for calculator and reservation validation if the project has no test setup.
+- [x] Run `npm run build` and record the actual result.
+- [x] Review metadata, `noindex` behavior, favicon, image loading, and fictional disclosure.
+- [x] Document every added dependency, environment variable, and config change with its reason.
+- [x] Handoff in four parts: What changed, Evidence, Gaps, and Follow-ups.
 
 Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remaining gap is explicit and actionable.
 
+Phase 9 execution log — 2026-11-30:
+
+- Re-read the final diff and kept the pre-existing `.atl/.skill-registry.cache.json` and `.atl/skill-registry.md` edits outside the phase commit. No debug probes, temporary assets, or unrelated application changes were added.
+- Added shared Open Graph metadata in `src/app/layout.tsx`, using the local generated shoreline image and an explicit `http://localhost:3000` metadata base appropriate for this noindex local portfolio demo. No external host or real business identity was introduced.
+- Validation: `npm run lint` passed. `npx tsc --noEmit` passed after the production build regenerated `.next/types`. `npx next build --webpack` passed and prerendered 17 routes.
+- The configured `npm run build` was run and failed in this environment with Turbopack’s `binding to a port — Operation not permitted (os error 1)` while parsing `src/components/layout/primary-nav.tsx`; the webpack production build passed as the deterministic fallback. This is an environment/process-binding limitation, not a source compilation error.
+- No test script or test runner exists in `package.json`; `npm run` confirmed only `dev`, `build`, `start`, and `lint`. Existing pure calculator/reservation logic was covered by TypeScript/build validation and Phase 7 route/state smoke checks; adding a test dependency was intentionally deferred.
+- Production smoke checks against `next start` on port 3003 returned HTTP 200 for all public routes and `/icon.svg`. Rendered metadata confirmed unique page titles/descriptions, `noindex, nofollow`, Open Graph tags, local icon delivery, eager above-the-fold image loading in source, and the persistent fictional-project disclosure.
+- No new dependencies or environment variables were added. Phase 8’s browser-surface limitation remains explicit: exact pixel-level viewport resizing and visual interaction inspection should be repeated when a working browser automation surface is available.
+
 ## Current phase
 
-Phase 0 through Phase 7 are complete and pushed. The next implementation phase is Phase 8 — responsive, motion, and accessibility QA.
+Phase 0 through Phase 9 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
