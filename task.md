@@ -396,6 +396,20 @@ Phase 14 execution log — 2026-11-30:
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
 - No dependencies, environment variables, or configuration changes were added.
 
+### Phase 15 — Glass navigation treatment
+
+- [x] Add a restrained glass surface to the sticky site navbar.
+- [x] Preserve readable navigation, active-route indication, and visible focus.
+- [x] Add a reduced-transparency fallback that removes blur and translucency.
+- [x] Re-run lint, TypeScript, and webpack production build.
+
+Phase 15 execution log — 2026-11-30:
+
+- Updated `.site-header` with a sticky translucent ivory surface, subtle border, and CSS backdrop blur/saturation to create the requested glass navbar treatment.
+- Added `prefers-reduced-transparency: reduce` fallback to restore an opaque ivory header without blur.
+- No gradients, new dependencies, or configuration changes were introduced.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
+
 ## Current phase
 
-Phase 0 through Phase 14 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 15 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.

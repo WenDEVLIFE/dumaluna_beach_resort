@@ -127,10 +127,13 @@ a {
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--color-border);
-  background: rgb(248 243 231 / 0.96);
+  border-bottom: 1px solid rgb(217 222 213 / 0.72);
+  background: rgb(248 243 231 / 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
 }
 
 .site-header__inner {
@@ -1861,5 +1864,14 @@ a {
   .gallery-strip__item:hover,
   .gallery-strip__item:focus-within {
     transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    border-bottom-color: var(--color-border);
+    background: var(--color-ivory);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
