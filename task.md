@@ -228,15 +228,26 @@ Phase 5 execution log — 2026-11-30:
 
 ### Phase 6 — Informational and discovery routes
 
-- [ ] Build `/about` with fictional story, values, and coastal experience.
-- [ ] Build `/accommodations` with image-led room/villa/cottage listings.
-- [ ] Build `/accommodations/[slug]` with details, gallery, sample pricing, capacity, and inquiry CTA.
-- [ ] Build `/amenities` with facilities, beach activities, and guest experiences.
-- [ ] Build `/events` with fictional private-event and retreat packages.
-- [ ] Build `/gallery` with categories, stable image dimensions, accessible keyboard controls, and lightbox semantics.
-- [ ] Handle missing slugs and empty gallery/filter states accessibly.
+- [x] Build `/about` with fictional story, values, and coastal experience.
+- [x] Build `/accommodations` with image-led room/villa/cottage listings.
+- [x] Build `/accommodations/[slug]` with details, gallery, sample pricing, capacity, and inquiry CTA.
+- [x] Build `/amenities` with facilities, beach activities, and guest experiences.
+- [x] Build `/events` with fictional private-event and retreat packages.
+- [x] Build `/gallery` with categories, stable image dimensions, accessible keyboard controls, and lightbox semantics.
+- [x] Handle missing slugs and empty gallery/filter states accessibly.
 
 Exit criteria: all discovery routes are navigable, consistent with the visual system, and clearly illustrative.
+
+Phase 6 execution log — 2026-11-30:
+
+- Added `/about`, `/accommodations`, `/accommodations/[slug]`, `/amenities`, `/events`, and `/gallery` as server-first App Router routes with route-specific metadata.
+- Added `generateStaticParams()` and async `params` handling for all three accommodation slugs, with typed `getAccommodationBySlug()` lookup and framework `notFound()` behavior for invalid slugs.
+- Added shared `PageIntro` and discovery-oriented presentation patterns without introducing a generic component library.
+- Added the `/gallery` Client Component lightbox with keyboard activation, Escape-to-close, focus restoration, semantic dialog labeling, stable image dimensions, and local generated imagery.
+- Added a global `not-found.tsx` with a fictional resort-specific recovery path.
+- Preserved fictional/demo language on all new routes; no real address, availability, reviews, booking claims, or external submissions were added.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 14 routes, including all three accommodation detail pages.
+- Browser viewport/state inspection remains deferred to Phase 8.
 
 ### Phase 7 — Rates, reservations, and contact interactions
 
@@ -278,4 +289,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0 through Phase 5 are complete and pushed. The next implementation phase is Phase 6 — informational and discovery routes.
+Phase 0 through Phase 6 are complete and pushed. The next implementation phase is Phase 7 — rates, reservations, and contact interactions.
