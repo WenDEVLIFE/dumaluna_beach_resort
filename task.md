@@ -204,16 +204,27 @@ Phase 4 execution log — 2026-11-30:
 
 ### Phase 5 — Homepage and primary conversion path
 
-- [ ] Build the image-led hero with a flat readability scrim only where needed.
-- [ ] Add introduction/story section with an asymmetric editorial composition.
-- [ ] Add featured accommodation section with illustrative rates and capacity.
-- [ ] Add amenities/experiences highlights without repetitive boxed icon tiles.
-- [ ] Add sample entrance-rates preview and link to the calculator.
-- [ ] Add editorial gallery preview and link to the gallery.
-- [ ] Add final inquiry CTA and ensure the demo context remains clear.
-- [ ] Verify the homepage has one H1, logical heading order, descriptive alt text, and no misleading claims.
+- [x] Build the image-led hero with a flat readability scrim only where needed.
+- [x] Add introduction/story section with an asymmetric editorial composition.
+- [x] Add featured accommodation section with illustrative rates and capacity.
+- [x] Add amenities/experiences highlights without repetitive boxed icon tiles.
+- [x] Add sample entrance-rates preview and link to the calculator.
+- [x] Add editorial gallery preview and link to the gallery.
+- [x] Add final inquiry CTA and ensure the demo context remains clear.
+- [x] Verify the homepage has one H1, logical heading order, descriptive alt text, and no misleading claims.
 
 Exit criteria: the homepage communicates the fictional resort concept, supports discovery, and leads naturally to stay planning.
+
+Phase 5 execution log — 2026-11-30:
+
+- Replaced the shell preview with a complete homepage built from the typed resort data: image-led hero, editorial introduction, featured stays, experience list, sample rates, gallery strip, and closing inquiry CTA.
+- Added local illustrative assets under `public/images/`: `dumaluna-shoreline-hero.png`, `ocean-breeze-room.png`, `coastal-garden-cottage.png`, and `dumaluna-family-villa.png`.
+- Generated the assets with the image-generation skill using prompts for calm editorial coastal photography, no people, no logos, no text, no watermark, and no recognizable real resort. All are recorded in the data layer as generated/illustrative portfolio assets.
+- Added `next/image` responsive sizing, priority loading for the hero, meaningful alt text, stable image dimensions, and flat scrim treatment for hero readability.
+- Added Lucide `Sun`, `Waves`, `Leaf`, and `Utensils` icons for the experiences list using one coherent icon family.
+- Confirmed the homepage has one H1, logical section heading order, fictional/demo disclosure, sample pricing labels, and no real-business claims.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed with static prerendering.
+- Browser viewport and interactive-state inspection remains deferred to Phase 8.
 
 ### Phase 6 — Informational and discovery routes
 
@@ -267,4 +278,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0, Phase 1, Phase 2, Phase 3, and Phase 4 are complete and pushed. The next implementation phase is Phase 5 — homepage and primary conversion path.
+Phase 0 through Phase 5 are complete and pushed. The next implementation phase is Phase 6 — informational and discovery routes.

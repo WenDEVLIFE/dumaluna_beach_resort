@@ -23,6 +23,16 @@ const illustrativeImage = (
   attribution: { source: "illustrative", credit: "Fictional portfolio asset" },
 });
 
+export const heroImage: GalleryImage = {
+  id: "dumaluna-shoreline-hero",
+  src: "/images/dumaluna-shoreline-hero.png",
+  alt: "Illustrative tropical shoreline at dawn with calm water and warm coastal light",
+  width: 1672,
+  height: 941,
+  category: "shoreline",
+  attribution: { source: "generated", credit: "Generated for the Dumaluna portfolio concept" },
+};
+
 export const accommodations: Accommodation[] = [
   {
     id: "ocean-breeze-room",
@@ -35,7 +45,7 @@ export const accommodations: Accommodation[] = [
     maxGuests: 2,
     amenities: ["Queen bed", "Garden outlook", "Private veranda"],
     images: [
-      illustrativeImage("ocean-breeze-room-1", "/images/ocean-breeze-room.webp", "Illustrative ocean breeze room with a quiet coastal outlook", 1200, 900),
+      illustrativeImage("ocean-breeze-room-1", "/images/ocean-breeze-room.png", "Illustrative ocean breeze room with a quiet coastal outlook", 1448, 1086),
     ],
   },
   {
@@ -49,7 +59,7 @@ export const accommodations: Accommodation[] = [
     maxGuests: 4,
     amenities: ["King bed", "Sofa bed", "Outdoor shower"],
     images: [
-      illustrativeImage("coastal-garden-cottage-1", "/images/coastal-garden-cottage.webp", "Illustrative coastal garden cottage surrounded by tropical greenery", 1200, 900),
+      illustrativeImage("coastal-garden-cottage-1", "/images/coastal-garden-cottage.png", "Illustrative coastal garden cottage surrounded by tropical greenery", 1448, 1086),
     ],
   },
   {
@@ -63,7 +73,7 @@ export const accommodations: Accommodation[] = [
     maxGuests: 6,
     amenities: ["Two bedrooms", "Living room", "Shaded terrace"],
     images: [
-      illustrativeImage("dumaluna-family-villa-1", "/images/dumaluna-family-villa.webp", "Illustrative family villa with a shaded tropical terrace", 1200, 900),
+      illustrativeImage("dumaluna-family-villa-1", "/images/dumaluna-family-villa.png", "Illustrative family villa with a shaded tropical terrace", 1448, 1086),
     ],
   },
 ];
@@ -81,10 +91,10 @@ export const amenities: Amenity[] = [
 ];
 
 export const galleryImages: GalleryImage[] = [
-  illustrativeImage("shoreline-dawn", "/images/shoreline-dawn.webp", "Illustrative shoreline at dawn with soft coastal light", 1600, 1067),
-  { ...illustrativeImage("garden-path", "/images/garden-path.webp", "Illustrative garden path leading through tropical greenery", 1200, 1600), category: "slow-days" },
-  { ...illustrativeImage("cottage-window", "/images/cottage-window.webp", "Illustrative cottage window opening toward the sea", 1200, 900), category: "stays" },
-  { ...illustrativeImage("quiet-water", "/images/quiet-water.webp", "Illustrative calm water near a fictional tropical shore", 1600, 1067), category: "shoreline" },
+  heroImage,
+  { ...illustrativeImage("ocean-breeze-room-gallery", "/images/ocean-breeze-room.png", "Illustrative coastal room with woven textures and an open garden view", 1448, 1086), category: "stays" },
+  { ...illustrativeImage("coastal-garden-cottage-gallery", "/images/coastal-garden-cottage.png", "Illustrative coastal garden cottage framed by tropical planting", 1448, 1086), category: "stays" },
+  { ...illustrativeImage("dumaluna-family-villa-gallery", "/images/dumaluna-family-villa.png", "Illustrative family villa terrace with tropical garden beyond", 1448, 1086), category: "stays" },
 ];
 
 export const eventPackages: EventPackage[] = [
