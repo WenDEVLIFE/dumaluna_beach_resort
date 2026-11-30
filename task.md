@@ -337,6 +337,22 @@ Phase 10 execution log — 2026-11-30:
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` still fails in this environment with Turbopack `binding to a port — Operation not permitted`; the webpack build is successful.
 - No new dependencies, environment variables, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
 
+### Phase 11 — Value card hover zoom
+
+- [x] Add a restrained hover/focus zoom to the value cards shown on the About page.
+- [x] Keep the zoom centered, smooth, and visually contained within the existing card system.
+- [x] Preserve keyboard focus feedback and disable the scale under reduced-motion settings.
+- [x] Run lint, TypeScript, webpack build, configured build, and final diff checks.
+
+Exit criteria: value cards provide clear pointer feedback without disrupting layout or accessibility.
+
+Phase 11 execution log — 2026-11-30:
+
+- Updated `.value-card` with a center-origin `scale(1.018)` hover/focus treatment using the existing motion token; other card types retain their lift-only interaction.
+- Reduced-motion mode explicitly removes the value-card scale.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` was run and reproduced the existing Turbopack environment failure: `binding to a port — Operation not permitted` while parsing `src/components/layout/primary-nav.tsx`.
+- No new dependencies, environment variables, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
+
 ## Current phase
 
-Phase 0 through Phase 10 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 11 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.

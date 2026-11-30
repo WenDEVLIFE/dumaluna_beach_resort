@@ -613,17 +613,22 @@ a {
 .event-card,
 .gallery-strip__item {
   transition: transform var(--motion-normal) var(--ease-ui), box-shadow var(--motion-normal) var(--ease-ui);
+  transform-origin: center;
 }
 
 .stay-card:hover,
 .stay-card:focus-within,
 .discovery-card:hover,
 .discovery-card:focus-within,
-.value-card:hover,
 .event-card:hover,
 .gallery-strip__item:hover,
 .gallery-strip__item:focus-within {
   transform: translateY(-3px);
+}
+
+.value-card:hover,
+.value-card:focus-within {
+  transform: scale(1.018);
 }
 
 .stay-card__body {
