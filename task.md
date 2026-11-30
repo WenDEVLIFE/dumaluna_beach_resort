@@ -181,15 +181,26 @@ Phase 3 execution log — 2026-11-30:
 
 ### Phase 4 — Typed content and utility layer
 
-- [ ] Create typed mock data under `src/data/` for accommodations, amenities, rates, gallery images, events, FAQs, and reservation options.
-- [ ] Keep fictional PHP prices as integer source values.
-- [ ] Add currency formatting helpers using `Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })`.
-- [ ] Add date and guest-count validation helpers for the reservation demo.
-- [ ] Add accommodation slug lookup and invalid-slug handling.
-- [ ] Add image metadata, meaningful alt text, dimensions, and attribution/illustrative notes.
-- [ ] Keep content, formatting, validation, and presentation separate.
+- [x] Create typed mock data under `src/data/` for accommodations, amenities, rates, gallery images, events, FAQs, and reservation options.
+- [x] Keep fictional PHP prices as integer source values.
+- [x] Add currency formatting helpers using `Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' })`.
+- [x] Add date and guest-count validation helpers for the reservation demo.
+- [x] Add accommodation slug lookup and invalid-slug handling.
+- [x] Add image metadata, meaningful alt text, dimensions, and attribution/illustrative notes.
+- [x] Keep content, formatting, validation, and presentation separate.
 
 Exit criteria: routes render from one typed source of truth with no duplicated pricing constants or sensitive/real guest data.
+
+Phase 4 execution log — 2026-11-30:
+
+- Added domain types in `src/data/types.ts` for accommodations, amenities, entrance rates, gallery images, event packages, FAQs, reservation drafts, and validation issues.
+- Added one typed fictional source of truth in `src/data/resort.ts` covering three accommodations, adult/child entrance rates, amenities, gallery metadata, event packages, and FAQs.
+- Kept all PHP amounts as integer sample values and labeled every image as an illustrative portfolio asset with stable dimensions and descriptive alt text.
+- Added `formatPHP` in `src/lib/currency.ts` using the required `en-PH` PHP formatter.
+- Added `src/lib/accommodations.ts` for typed ID/slug lookup.
+- Added `src/lib/reservation.ts` with Asia/Manila calendar handling, strict `YYYY-MM-DD` validation, night calculation, guest-count caps, capacity checks, and local demo-only validation messages.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed with static prerendering.
+- No new dependencies, environment variables, or configuration changes were added in this phase.
 
 ### Phase 5 — Homepage and primary conversion path
 
@@ -256,4 +267,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0, Phase 1, Phase 2, and Phase 3 are complete and pushed. The next implementation phase is Phase 4 — typed content and utility layer.
+Phase 0, Phase 1, Phase 2, Phase 3, and Phase 4 are complete and pushed. The next implementation phase is Phase 5 — homepage and primary conversion path.
