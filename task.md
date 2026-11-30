@@ -353,6 +353,25 @@ Phase 11 execution log — 2026-11-30:
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` was run and reproduced the existing Turbopack environment failure: `binding to a port — Operation not permitted` while parsing `src/components/layout/primary-nav.tsx`.
 - No new dependencies, environment variables, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
 
+### Phase 12 — Simulated payment demo
+
+- [x] Extend the reservation review into a local simulated payment step.
+- [x] Add demo cardholder, card number, expiry, and CVC validation with accessible error descriptions.
+- [x] Add a visible local processing state and simulated confirmation receipt.
+- [x] Keep the flow explicit: no charge, payment provider, network request, storage, or real reservation.
+- [x] Preserve responsive layout, keyboard access, visible focus, loading feedback, and reduced-motion behavior.
+- [x] Run lint, TypeScript, webpack build, configured build, and final diff checks.
+
+Exit criteria: the reservation demo feels end-to-end without accepting or transmitting real payment data.
+
+Phase 12 execution log — 2026-11-30:
+
+- Added a local-only `payment` → `processing` → `confirmed` state flow to `ReservationForm`; the review action now leads to a demo payment screen and the final receipt generates a `DEMO-XXXX` code.
+- Added client-side validation for demo cardholder name, 16-digit demo card number, `MM/YY` expiry, and 3–4 digit CVC. Fields are marked as demo-only, use no autocomplete, and never leave the browser.
+- Added responsive payment summary/field styling, a visible simulated processing indicator, explicit no-charge disclosure, and reduced-motion suppression for the spinner.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` was run and reproduced the existing Turbopack environment failure: `binding to a port — Operation not permitted` while parsing `src/components/layout/primary-nav.tsx`.
+- No new dependencies, environment variables, payment provider, network request, persistence layer, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
+
 ## Current phase
 
-Phase 0 through Phase 11 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 12 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.

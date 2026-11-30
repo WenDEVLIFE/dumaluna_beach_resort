@@ -1354,7 +1354,8 @@ a {
 }
 
 .reservation-review,
-.reservation-confirmation {
+.reservation-confirmation,
+.payment-panel {
   max-width: 48rem;
   padding: 1.5rem;
 }
@@ -1415,6 +1416,103 @@ a {
 
 .reservation-confirmation p:not(.type-eyebrow) {
   color: var(--color-muted);
+}
+
+.payment-panel {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  background: var(--color-surface);
+}
+
+.payment-panel__heading {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.payment-panel__heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+}
+
+.payment-panel__heading p:last-child {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.payment-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.payment-summary strong {
+  color: var(--color-brand);
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.payment-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.payment-grid label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.payment-grid input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.payment-grid input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.payment-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.payment-disclaimer {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.payment-processing {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.payment-processing p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.demo-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 700ms linear infinite;
 }
 
 .contact-note {
@@ -1490,6 +1588,10 @@ a {
 
   .stay-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .payment-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .home-rates__grid {
@@ -1738,6 +1840,7 @@ a {
   .home-hero__image,
   .home-hero__content > *,
   .gallery-dialog,
+  .demo-spinner,
   .faq-list details[open] p,
   .state-success,
   .state-warning,
