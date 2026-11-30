@@ -244,4 +244,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0 is complete with one recorded baseline build gap caused by remote Geist font fetching. Phase 1 is complete. Phase 2 can begin by replacing the starter font setup with local Instrument Serif and Instrument Sans assets and then re-running the build.
+Phase 0 and Phase 1 are complete. Phase 3 shared-shell work is complete and pushed. Phase 2 remains the next required phase: replace the temporary font fallbacks with local Instrument Serif and Instrument Sans assets, formalize the visual tokens, and complete the accessibility foundation before continuing into content and route implementation.
