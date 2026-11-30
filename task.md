@@ -135,14 +135,26 @@ Phase 1 execution log — 2026-11-30:
 
 ### Phase 2 — Visual system and accessibility foundations
 
-- [ ] Replace starter Geist/default styling with Instrument Serif and Instrument Sans according to `docs/TYPOGRAPHY.MD`.
-- [ ] Establish shared CSS/Tailwind v4 tokens for palette, spacing, typography, borders, radii, shadows, easing, and motion.
-- [ ] Implement the global focus-visible treatment, skip link, reduced-motion rules, selection styling, and base semantic typography.
-- [ ] Verify text and control contrast against the canonical theme colors.
-- [ ] Select one icon family, preferably Lucide, and define icon sizing/weight rules.
-- [ ] Document component states before building interactive components: default, hover, focus-visible, active, disabled, loading, empty, error, and success as applicable.
+- [x] Replace starter Geist/default styling with Instrument Serif and Instrument Sans according to `docs/TYPOGRAPHY.MD`.
+- [x] Establish shared CSS/Tailwind v4 tokens for palette, spacing, typography, borders, radii, shadows, easing, and motion.
+- [x] Implement the global focus-visible treatment, skip link, reduced-motion rules, selection styling, and base semantic typography.
+- [x] Verify text and control contrast against the canonical theme colors.
+- [x] Select one icon family, preferably Lucide, and define icon sizing/weight rules.
+- [x] Document component states before building interactive components: default, hover, focus-visible, active, disabled, loading, empty, error, and success as applicable.
 
 Exit criteria: the visual system is reusable, accessible, and free of banned fonts, gradients, generic pills, glow effects, and stock palette defaults.
+
+Phase 2 execution log — 2026-11-30:
+
+- Added `@fontsource/instrument-serif@5.3.0` and `@fontsource-variable/instrument-sans@5.3.0`; imported them locally from the root layout. The remote Geist dependency is removed.
+- Added `lucide-react@1.84.0` as the project icon-family dependency for future interface icons; the custom Dumaluna mark remains the brand asset.
+- Formalized Dumaluna color, typography, radius, shadow, motion, semantic status, and focus tokens in `src/app/globals.css`.
+- Added base Instrument heading rules, type scale classes, selection styling, disabled and loading button states, semantic success/warning/error/empty state primitives, reduced-motion behavior, and mobile-menu open-state feedback.
+- Corrected focus and hover contrast on the dark footer to use the sand accent instead of the light-surface ocean accent.
+- Replaced the temporary homepage preview’s one-off heading size with the shared `.type-hero` token class.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed with TypeScript and static prerendering.
+- Turbopack remains unverified because this environment blocks its CSS-loader subprocess from binding to a port; the webpack production build is the successful fallback validation.
+- Added dependencies: Fontsource Instrument Serif and Instrument Sans for self-hosted typography; Lucide React for the single icon family. No environment variables or config changes were added.
 
 ### Phase 3 — Shared application shell
 
@@ -244,4 +256,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0 and Phase 1 are complete. Phase 3 shared-shell work is complete and pushed. Phase 2 remains the next required phase: replace the temporary font fallbacks with local Instrument Serif and Instrument Sans assets, formalize the visual tokens, and complete the accessibility foundation before continuing into content and route implementation.
+Phase 0, Phase 1, Phase 2, and Phase 3 are complete and pushed. The next implementation phase is Phase 4 — typed content and utility layer.

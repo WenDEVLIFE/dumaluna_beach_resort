@@ -12,11 +12,21 @@
   --color-muted: #4f625b;
   --color-border: #d9ded5;
   --color-control-border: #75847c;
+  --color-success: #246443;
+  --color-warning: #8a520b;
+  --color-error: #b42318;
   --color-focus: #00676d;
-  --font-body: "Instrument Sans", Arial, sans-serif;
+  --font-body: "Instrument Sans Variable", Arial, sans-serif;
   --font-display: "Instrument Serif", Georgia, serif;
   --content-max: 1280px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: none;
+  --shadow-overlay: 0 16px 48px rgb(16 61 56 / 0.16);
   --motion-fast: 160ms;
+  --motion-normal: 240ms;
+  --motion-reveal: 400ms;
   --ease-ui: cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
@@ -43,6 +53,28 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-brand);
+}
+
+h1,
+h2,
+h3 {
+  margin-block: 0;
+  color: var(--color-brand);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 a {
@@ -185,6 +217,29 @@ a {
     transform var(--motion-fast) var(--ease-ui);
 }
 
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.button[aria-busy="true"] {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.button[aria-busy="true"]::before {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+  animation: button-spin 700ms linear infinite;
+}
+
 .button:hover {
   transform: translateY(-1px);
 }
@@ -237,6 +292,18 @@ a {
   background: var(--color-brand);
 }
 
+.mobile-nav[open] summary span:nth-child(1) {
+  transform: translateY(0.375rem) rotate(45deg);
+}
+
+.mobile-nav[open] summary span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-nav[open] summary span:nth-child(3) {
+  transform: translateY(-0.375rem) rotate(-45deg);
+}
+
 .mobile-nav nav {
   position: absolute;
   top: calc(100% + 0.75rem);
@@ -247,7 +314,7 @@ a {
   padding: 0.75rem;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: 0 16px 48px rgb(16 61 56 / 0.16);
+  box-shadow: var(--shadow-overlay);
 }
 
 .mobile-nav nav a:not(.button) {
@@ -265,6 +332,15 @@ a {
   background: var(--color-ivory);
   color: var(--color-ocean-dark);
   font-weight: 600;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .footer-links a:focus-visible {
+  color: var(--color-sand);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-sand);
 }
 
 :focus-visible {
@@ -286,9 +362,76 @@ a {
   line-height: 1.05;
 }
 
+.type-eyebrow {
+  color: var(--color-ocean-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.type-hero {
+  font-size: clamp(2.5rem, 1.65rem + 4vw, 5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.type-lead {
+  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  line-height: 1.65;
+}
+
 .media-frame {
   overflow: hidden;
   background: var(--color-border);
+}
+
+.phase-preview {
+  padding-block: clamp(5rem, 14vw, 10rem);
+}
+
+.phase-preview__title {
+  max-width: 12ch;
+  margin-top: 0.5rem;
+}
+
+.phase-preview__copy {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--color-muted);
+}
+
+.state-success,
+.state-warning,
+.state-error,
+.state-empty {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid currentcolor;
+}
+
+.state-success {
+  color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
+}
+
+.state-warning {
+  color: var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 8%, var(--color-surface));
+}
+
+.state-error {
+  color: var(--color-error);
+  background: color-mix(in srgb, var(--color-error) 8%, var(--color-surface));
+}
+
+.state-empty {
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .site-footer {
