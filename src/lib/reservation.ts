@@ -22,6 +22,14 @@ export function getTodayInManila(): string {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+export function addCalendarDays(value: string, days: number): string {
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day + days));
+  return [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join("-");
+}
+
 export function calculateNights(checkIn: string, checkOut: string): number {
   if (!isDateString(checkIn) || !isDateString(checkOut)) return 0;
   const start = Date.parse(`${checkIn}T00:00:00Z`);

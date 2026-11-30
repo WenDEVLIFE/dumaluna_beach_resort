@@ -1090,6 +1090,313 @@ a {
   color: var(--color-muted);
 }
 
+.rates-layout,
+.reservation-layout,
+.contact-layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.sample-rate-table,
+.reservation-panel,
+.contact-form {
+  padding: 1.5rem;
+  background: var(--color-surface);
+}
+
+.rate-row--light {
+  border-bottom-color: var(--color-border);
+}
+
+.rate-row--light strong {
+  color: var(--color-brand);
+}
+
+.rates-copy,
+.reservation-intro,
+.contact-context > p:not(.type-eyebrow),
+.contact-note span {
+  max-width: 36rem;
+  color: var(--color-muted);
+}
+
+.calculator {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.calculator__rows,
+.calculator__total {
+  padding: 1rem 0;
+  border-block: 1px solid var(--color-border);
+}
+
+.calculator__rows {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stepper-row > div:first-child {
+  display: grid;
+}
+
+.stepper-row > div:first-child span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stepper button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-brand);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-ui), opacity var(--motion-fast) var(--ease-ui);
+}
+
+.stepper button:hover:not(:disabled),
+.stepper button:focus-visible:not(:disabled) {
+  background: var(--color-ivory);
+}
+
+.stepper button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.stepper output {
+  min-width: 1.5rem;
+  color: var(--color-brand);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.calculator__total > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calculator__total span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.calculator__total strong {
+  color: var(--color-brand);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.calculator__total p,
+.form-note {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.button--disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid label,
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select,
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+.form-grid textarea,
+.contact-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-grid input[aria-invalid="true"],
+.form-grid select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.form-grid__wide {
+  grid-column: 1 / -1;
+}
+
+.form-error {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.reservation-form,
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.reservation-aside {
+  align-self: start;
+  padding: 1.5rem;
+  border-top: 2px solid var(--color-sand);
+  background: var(--color-brand);
+  color: var(--color-ivory);
+}
+
+.reservation-aside .type-eyebrow {
+  color: var(--color-sand);
+}
+
+.reservation-aside h2 {
+  margin-top: 0.75rem;
+  color: var(--color-ivory);
+  font-size: 1.75rem;
+}
+
+.reservation-aside p {
+  color: rgb(248 243 231 / 0.78);
+}
+
+.reservation-review,
+.reservation-confirmation {
+  max-width: 48rem;
+  padding: 1.5rem;
+}
+
+.reservation-review {
+  margin-top: 2rem;
+  background: var(--color-surface);
+}
+
+.reservation-review h2,
+.reservation-confirmation h2 {
+  margin-top: 0.5rem;
+  font-size: 2rem;
+}
+
+.review-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.review-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.review-list dt {
+  color: var(--color-muted);
+}
+
+.review-list dd {
+  margin: 0;
+  color: var(--color-brand);
+  font-weight: 600;
+  text-align: right;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.reservation-confirmation {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reservation-confirmation strong {
+  color: var(--color-success);
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.reservation-confirmation p:not(.type-eyebrow) {
+  color: var(--color-muted);
+}
+
+.contact-note {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 28rem;
+  margin-top: 2rem;
+}
+
+.faq-section {
+  max-width: 56rem;
+}
+
+.faq-list {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-list summary {
+  padding: 1.25rem 0;
+  color: var(--color-brand);
+  font-weight: 600;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.faq-list details p {
+  max-width: 42rem;
+  margin: 0 0 1.25rem 1.35rem;
+  color: var(--color-muted);
+}
+
 .home-cta .editorial-heading {
   max-width: 14ch;
 }
@@ -1152,6 +1459,18 @@ a {
 
   .discovery-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rates-layout,
+  .reservation-layout,
+  .contact-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 4rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .gallery-grid {

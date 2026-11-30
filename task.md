@@ -251,16 +251,26 @@ Phase 6 execution log — 2026-11-30:
 
 ### Phase 7 — Rates, reservations, and contact interactions
 
-- [ ] Build `/rates` with sample entrance rates and the shared calculator.
-- [ ] Start the calculator at one adult and zero children; cap each count at 99; allow zero totals; disable inquiry until at least one guest exists.
-- [ ] Build `/reservations` as a local demo only: dates, accommodation, adults, and children.
-- [ ] Validate check-in today or later, check-out after check-in, accommodation capacity, and guest counts.
-- [ ] Add review state with illustrative room subtotal based on nights and sample rate.
-- [ ] Show a simulated `DEMO-XXXX` confirmation without network submission, payment, inventory claims, or persistence.
-- [ ] Build `/contact` with fictional location context, FAQs, and a local simulated acknowledgment.
-- [ ] Ensure form labels, descriptions, errors, success, disabled, loading, and empty states are visible and multi-cue.
+- [x] Build `/rates` with sample entrance rates and the shared calculator.
+- [x] Start the calculator at one adult and zero children; cap each count at 99; allow zero totals; disable inquiry until at least one guest exists.
+- [x] Build `/reservations` as a local demo only: dates, accommodation, adults, and children.
+- [x] Validate check-in today or later, check-out after check-in, accommodation capacity, and guest counts.
+- [x] Add review state with illustrative room subtotal based on nights and sample rate.
+- [x] Show a simulated `DEMO-XXXX` confirmation without network submission, payment, inventory claims, or persistence.
+- [x] Build `/contact` with fictional location context, FAQs, and a local simulated acknowledgment.
+- [x] Ensure form labels, descriptions, errors, success, disabled, loading, and empty states are visible and multi-cue.
 
 Exit criteria: all interactive demos work locally, are keyboard accessible, and cannot be mistaken for real transactions.
+
+Phase 7 execution log — 2026-11-30:
+
+- Added `/rates` with the shared adult/child entrance-rate data, count steppers, PHP total, zero-total behavior, 0–99 caps, and a disabled inquiry path when no guests are selected.
+- Added `/reservations` with narrow Client Component state: local date/accommodation/guest fields, Manila-date validation, review step, illustrative room subtotal, simulated `DEMO-XXXX` confirmation, reset path, and clear non-transaction disclosure.
+- Kept the reservation route statically renderable by seeding current dates after hydration and recalculating the Manila date at validation time; no unstable `new Date()` runs during render.
+- Added `/contact` with fictional coastal context, local form validation/acknowledgment, FAQs, and no real contact details or external submission.
+- Added form field, error, success, review, confirmation, empty, disabled, and focus styling using the existing design tokens.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
+- No new dependencies, environment variables, network calls, persistence, payment handling, or availability claims were added.
 
 ### Phase 8 — Responsive, motion, and accessibility QA
 
@@ -289,4 +299,4 @@ Exit criteria: the definition of done in `docs/PROJECT.MD` is met or every remai
 
 ## Current phase
 
-Phase 0 through Phase 6 are complete and pushed. The next implementation phase is Phase 7 — rates, reservations, and contact interactions.
+Phase 0 through Phase 7 are complete and pushed. The next implementation phase is Phase 8 — responsive, motion, and accessibility QA.
