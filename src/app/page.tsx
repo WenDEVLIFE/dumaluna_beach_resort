@@ -19,6 +19,7 @@ export default function Home() {
           alt={heroImage.alt}
           fill
           priority
+          loading="eager"
           sizes="100vw"
         />
         <div className="home-hero__scrim" />

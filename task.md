@@ -372,6 +372,17 @@ Phase 12 execution log — 2026-11-30:
 - Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes. The configured `npm run build` was run and reproduced the existing Turbopack environment failure: `binding to a port — Operation not permitted` while parsing `src/components/layout/primary-nav.tsx`.
 - No new dependencies, environment variables, payment provider, network request, persistence layer, or configuration changes were added. Browser pixel-level inspection remains limited by the previously recorded blank native browser surface.
 
+### Phase 13 — Hero LCP loading hint
+
+- [x] Add explicit eager loading to the above-the-fold hero image.
+- [x] Re-run lint, TypeScript, and webpack production build.
+
+Phase 13 execution log — 2026-11-30:
+
+- Added `loading="eager"` to the homepage shoreline hero `next/image` alongside its existing `priority` hint, addressing the browser LCP warning.
+- Validation: `npm run lint` passed; `npx tsc --noEmit` passed; `npx next build --webpack` passed and prerendered 17 routes.
+- No dependencies, environment variables, or configuration changes were added.
+
 ## Current phase
 
-Phase 0 through Phase 12 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
+Phase 0 through Phase 13 are complete and pushed. The project is ready for handoff; future work is outside the defined scope unless separately authorized.
