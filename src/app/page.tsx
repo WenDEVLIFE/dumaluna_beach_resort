@@ -47,7 +47,7 @@ export default function Home() {
             <p className="type-eyebrow">A little further from the rush</p>
             <h2 className="editorial-heading">Find your own kind of escape.</h2>
             <p className="type-lead">
-              Dumaluna is a fictional coastal retreat shaped around the good things that happen when
+              Dumaluna is a coastal retreat shaped around the good things that happen when
               the day has room to breathe.
             </p>
             <Link className="text-link" href="/about">
